@@ -11,6 +11,7 @@ The pages are written by the Python scripts in `source`. They need only Python 3
 - `source/scene.py`: draws the interactive rhizosphere picture and the page icons
 - `source/build.py`: holds the page texts and writes every HTML page
 - `source/check_links.py`: checks the links between the pages; should end with "bad: 0"
+- `source/preview.py`: makes the picture shown when a link is shared (needs a Mac with Google Chrome); run it only when the ecosystem picture changes
 
 After a change, run:
 
