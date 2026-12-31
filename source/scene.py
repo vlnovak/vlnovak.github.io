@@ -842,7 +842,7 @@ def decor_mid():
         o+=tuft(x,y,R.choice(['#5c8636','#6b9540','#4d7630'])) if i%3 else flower(x,y,R.choice(['#fff6e4','#f4b9c4','#d9603f','#b49ade']))
     return o
 def amp(t): return t.replace('&','&amp;')
-HIT={};HIT['mushrooms']='<polygon fill="none" pointer-events="all" points="'+pts([F(S+400,16),F(2*S-6,16),F(2*S-6,150),F(S+430,120)])+'"/>';HIT['veg']='<g fill="none" pointer-events="all">'+''.join(f'<ellipse cx="{F(*z)[0]:.0f}" cy="{F(*z)[1]:.0f}" rx="19" ry="17"/>' for z in TUB)+'</g>'
+HIT={'plant':'<ellipse cx="560" cy="560" rx="44" ry="66" fill="none" pointer-events="all"/>'};HIT['mushrooms']='<polygon fill="none" pointer-events="all" points="'+pts([F(S+400,16),F(2*S-6,16),F(2*S-6,150),F(S+430,120)])+'"/>';HIT['veg']='<g fill="none" pointer-events="all">'+''.join(f'<ellipse cx="{F(*z)[0]:.0f}" cy="{F(*z)[1]:.0f}" rx="19" ry="17"/>' for z in TUB)+'</g>'
 HIT['roots']=f'<g fill="none" pointer-events="all"><ellipse cx="{EU[0]:.0f}" cy="{EU[1]:.0f}" rx="66" ry="58"/><path d="{smooth(TIP)}" stroke="#000" stroke-opacity="0" stroke-width="15" pointer-events="stroke"/></g>'     # stays still, so the hover cannot flicker
 def spot(id):
     s=next(z for z in L if z[0]==id);return f'\n<a class="spot" id="s-{id}" data-id="{id}" href="{s[1]}" aria-label="{amp(s[2])}">{HIT.get(id,"")}<g class="obj">{SP[id]}</g></a>\n'

@@ -62,10 +62,19 @@ page('index','Vlastimil Novak',f'''<section class="intro">
 <script>
 {{
 const set=(id,on)=>['s-','l-','u-'].forEach(p=>document.getElementById(p+id)?.classList.toggle('on',on));
+const clear=()=>document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
 for(const a of document.querySelectorAll('[data-id]')){{
-  for(const e of ['pointerenter','mouseenter','focus'])a.addEventListener(e,()=>set(a.dataset.id,true));
-  for(const e of ['pointerleave','mouseleave','blur'])a.addEventListener(e,()=>set(a.dataset.id,false));
+  const show=()=>set(a.dataset.id,true),hide=()=>set(a.dataset.id,false);
+  a.addEventListener('pointerenter',e=>{{if(e.pointerType!=='touch')show()}});
+  // touch: hold shows the name, a quick tap always opens the page, even when the icon lifts from under the finger
+  let t=0,x,y,open,held;
+  a.addEventListener('pointerdown',e=>{{if(e.pointerType==='touch'){{clear();show();held=false;t=e.timeStamp;x=e.clientX;y=e.clientY}}}});
+  a.addEventListener('pointerup',e=>{{held=e.pointerType==='touch'&&e.timeStamp-t>=500;if(e.pointerType==='touch'&&!held&&Math.hypot(e.clientX-x,e.clientY-y)<12)open=setTimeout(()=>location.href=a.getAttribute('href'),80)}});
+  a.addEventListener('click',e=>{{clearTimeout(open);if(held)e.preventDefault();held=false}});
+  for(const e of ['pointerleave','pointercancel','blur'])a.addEventListener(e,hide);
+  a.addEventListener('focus',()=>{{if(a.matches(':focus-visible'))show()}});
 }}
+addEventListener('pageshow',clear);
 const diver=document.getElementById('diver');
 for(const e of ['pointerenter','mouseenter'])diver.addEventListener(e,()=>diver.classList.add('go'));
 diver.addEventListener('animationend',e=>{{if(e.animationName==='dive')diver.classList.remove('go')}});
