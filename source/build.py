@@ -51,7 +51,7 @@ page('index','Vlastimil Novak',f'''<section class="intro">
 <div>
 <h1>Vlastimil Novak</h1>
 <p>Hi, I’m a research scientist at Lawrence Berkeley National Laboratory.</p>
-<p>I study the <strong>rhizosphere</strong>, the thin layer of soil around roots where plants, bacteria, fungi and viruses trade molecules. Understanding how they exchange resources can help us design strategies for improved plant performance.</p>
+<p>I study the <strong>rhizosphere</strong>, the thin layer of soil around roots where plants, bacteria, fungi and viruses meet. My goal is to understand how chemical exchanges between plants and microbes affect plant nutrition and growth. In the lab, I build small ecosystems from the ground up to find out who does what and under what conditions.</p>
 <p><strong>Explore the ecosystem below to discover my research.</strong></p>
 </div>
 </section>
