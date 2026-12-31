@@ -4,6 +4,7 @@ from scene import *
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','')     # the site, one folder up
 NAV=[('about','About'),('research','Research'),('publications','Publications'),('teaching','Teaching'),('talks','Talks'),('contact','Contact')]
 SCH='https://scholar.google.com/citations?user=MD_bqS0AAAAJ';ORC='https://orcid.org/0000-0001-7890-4593';LI='https://www.linkedin.com/in/vlastimil-novak/';CV='CV_Vlastimil_Novak.pdf';LAB='https://biosciences.lbl.gov/profiles/vlastimil-novak'
+SITE='https://vlnovak.github.io/';SHARE='Research scientist at Berkeley Lab studying plant–microbe interactions in the rhizosphere.'     # link previews
 def page(name,title,body,desc):
     nav=''.join(f'<li><a href="{k}.html"{" aria-current=page" if k==name else ""}>{t}</a></li>' for k,t in NAV)
     open(OUT+name+'.html','w').write(f'''<!DOCTYPE html>
@@ -13,6 +14,16 @@ def page(name,title,body,desc):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vlastimil Novak">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{SHARE}">
+<meta property="og:url" content="{SITE}{"" if name=="index" else name+".html"}">
+<meta property="og:image" content="{SITE}img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustrated block of soil with plants, roots and microbes, beside the name Vlastimil Novak">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&amp;family=Roboto+Slab:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css?v=@@CSSV">
