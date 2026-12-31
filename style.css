@@ -30,9 +30,9 @@ footer a:hover{color:#fff}
 .intro img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:6px}
 .intro p:last-child{margin:0}
 .world h2{text-align:center;font-size:28px}
-.scene{display:block;width:100%;height:auto;overflow:visible}
+.scene{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
 .obj{transition:transform .25s ease}
-.spot{cursor:pointer;outline:none}
+.spot{cursor:pointer;outline:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #u-veg,#u-mushrooms{transition:transform .25s ease}
 .spot.on .obj,#u-veg.on,#u-mushrooms.on{transform:translateY(-9px)}
 #s-roots .obj,#u-roots{transform-origin:560px 641px;transition:transform .3s ease}
@@ -62,12 +62,12 @@ footer a:hover{color:#fff}
 @keyframes sway{50%{transform:rotate(1.6deg)}}
 .arm,.fore,.flap1,.flap2,.dive,.crown,.drop,.ring{transform-origin:0 0}
 .hand{transform-origin:0 0;transition:transform .3s ease}
-.spot.on .hand,.spot:hover .hand{transform:scaleX(-1)}
+.spot.on .hand{transform:scaleX(-1)}
 .arm,.fore{transition:transform .3s ease}
-.spot.on .arm,.spot:hover .arm{transform:rotate(98deg)}
-.spot.on .fore,.spot:hover .fore{transform:rotate(80deg);animation:wave .75s .28s ease-in-out infinite}
-.spot.on .flap1,.spot:hover .flap1{animation:flap .2s ease-in-out infinite alternate}
-.spot.on .flap2,.spot:hover .flap2{animation:flapfar .2s ease-in-out infinite alternate}
+.spot.on .arm{transform:rotate(98deg)}
+.spot.on .fore{transform:rotate(80deg);animation:wave .75s .28s ease-in-out infinite}
+.spot.on .flap1{animation:flap .2s ease-in-out infinite alternate}
+.spot.on .flap2{animation:flapfar .2s ease-in-out infinite alternate}
 .crown,.drop,.ring,.bub,.under{opacity:0}
 .area{pointer-events:all}
 #diver *{pointer-events:none}
@@ -163,3 +163,20 @@ nav ul{gap:0 18px}
 }
 .cols>.path{align-self:start}
 .cols p{text-wrap:pretty}
+
+/* phones: bigger names and lifts, so they show at small size */
+@media(max-width:760px){
+.lab{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(6px) scale(1.4)}
+.lab.on{transform:translateY(-8px) scale(1.4)}
+.spot.on .obj,#u-veg.on,#u-mushrooms.on{transform:translateY(-16px)}
+#s-ecofab.on .lift{transform:translateY(-16px)}
+#s-roots.on .obj,#u-roots.on{transform:rotate(4deg)}
+#s-ecofab.on .obj{transform:none}
+}
+@media(max-width:500px){
+.lab{transform:translateY(6px) scale(2.1)}
+.lab.on{transform:translateY(-18px) scale(2.1)}
+.spot.on .obj,#u-veg.on,#u-mushrooms.on,#s-ecofab.on .lift{transform:translateY(-22px)}
+#s-roots.on .obj{transform:rotate(4deg)}
+#s-ecofab.on .obj{transform:none}
+}
